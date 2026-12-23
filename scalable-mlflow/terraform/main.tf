@@ -1,25 +1,32 @@
 terraform {
-  required_version = ">= 1.0.0"
-  backend "s3" {
-    bucket       = "fabius-lihanda-s3-bucket"
-    region       = "eu-north-1" # region should be the same across so multiple developers can work on the same state file
-    use_lockfile = true         # state to prevent concurrent modifications
+  required_version = ">= 1.10.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
   }
 }
 
-provider "kubernetes" {
-  host                   = data.aws_eks_cluster.cluster.endpoint
-  cluster_ca_certificate = base64decode(data.aws_eks_cluster.cluster.certificate_authority[0].data)
-  token                  = data.aws_eks_cluster_auth.cluster.token
+provider "aws" {
+
+  region = "eu-north-1"
+
 }
 
-provider "helm" {
-  kubernetes = {
-    host                   = data.aws_eks_cluster.cluster.endpoint
-    cluster_ca_certificate = base64decode(data.aws_eks_cluster.cluster.certificate_authority[0].data)
-    token                  = data.aws_eks_cluster_auth.cluster.token
-  }
-}
+# provider "kubernetes" {
+#   host                   = data.aws_eks_cluster.cluster.endpoint
+#   cluster_ca_certificate = base64decode(data.aws_eks_cluster.cluster.certificate_authority[0].data)
+#   token                  = data.aws_eks_cluster_auth.cluster.token
+# }
+
+# provider "helm" {
+#   kubernetes = {
+#     host                   = data.aws_eks_cluster.cluster.endpoint
+#     cluster_ca_certificate = base64decode(data.aws_eks_cluster.cluster.certificate_authority[0].data)
+#     token                  = data.aws_eks_cluster_auth.cluster.token
+#   }
+# }
 
 
 data "aws_eks_cluster" "cluster" {
@@ -40,7 +47,7 @@ module "vpc" {
   vpc_cidr_block             = var.vpc_cidr_block
   private_subnet_cidr_blocks = var.private_subnet_cidr_blocks
   public_subnet_cidr_blocks  = var.public_subnet_cidr_blocks
-  application_name           = var.application_name
+  project_name               = var.project_name
   environment                = var.environment
 }
 
@@ -52,7 +59,7 @@ module "eks" {
   ebs_csi_role_arn   = module.ebs_csi_pod_identity.iam_role_arn
 
   environment      = var.environment
-  application_name = var.application_name
+  project_name = var.project_name
 }
 
 module "ebs_csi_pod_identity" {

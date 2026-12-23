@@ -7,15 +7,14 @@ variable "private_subnet_ids" {
 }
 
 variable "environment" {
-  description = "The environment for the EKS cluster (e.g., dev, staging, prod)."
+  description = "The environment for the EKS cluster (e.g., dev, preprod, prod)."
   type        = string
-  default     = "dev"
 }
 
-variable "application_name" {
-  description = "The name of the application for tagging purposes."
+variable "project_name" {
+  description = "The name of the project for tagging purposes."
   type        = string
-  default     = "mlflow-server"
+  default     = "mlflow"
 }
 
 variable "ebs_csi_role_arn" {

@@ -2,7 +2,7 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "21.24.1"
 
-  name               = "${var.environment}-${var.application_name}-eks-cluster"
+  name               = "${var.environment}-${var.project_name}-eks-cluster"
   kubernetes_version = "1.36"
 
   subnet_ids = var.private_subnet_ids
@@ -13,39 +13,23 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
 
   addons = {
-    coredns = {}
-    eks-pod-identity-agent = {
-      before_compute = true
+    coredns = {
+      configuration_values = jsonencode({ computeType = "Fargate" })
     }
-    kube-proxy = {}
-    vpc-cni = {
-      before_compute = true
-    }
-    aws-ebs-csi-driver = {
-      before_compute = true
-      pod_identity_association = [
-        {
-          role_arn        = var.ebs_csi_role_arn
-          service_account = "ebs-csi-controller-sa"
-        }
-      ]
-    }
-
   }
 
   fargate_profiles = {
-    fargate_profile = {
-      selectors = [
-        {
-          namespace = "mlflow"
-        }
-      ]
+    kube-system = {
+      selectors = [{ namespace = "kube-system" }]
+    }
+    mlflow = {
+      selectors = [{ namespace = "mlflow" }]
     }
   }
 
   tags = {
     environment = var.environment
-    application = var.application_name
+    application = var.project_name
   }
 
 
