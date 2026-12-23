@@ -17,6 +17,7 @@ crash.*.log
 *.tfvars.json
 
 # Include environment-specific variable files
+!envs/*
 !dev.tfvars
 !preprod.tfvars
 !prod.tfvars
