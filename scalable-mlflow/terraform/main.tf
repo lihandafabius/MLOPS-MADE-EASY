@@ -70,3 +70,18 @@ module "ebs_csi_pod_identity" {
 
   attach_aws_ebs_csi_policy = true
 }
+
+module "s3" {
+  source       = "./modules/s3"
+  environment  = var.environment
+  project_name = var.project_name
+}
+
+module "rds" {
+  source                    = "./modules/rds"
+  environment               = var.environment
+  project_name              = var.project_name
+  vpc_id                    = module.vpc.vpc_id
+  private_subnet_ids        = module.vpc.private_subnets
+  cluster_security_group_id = module.eks.cluster_primary_security_group_id
+}
