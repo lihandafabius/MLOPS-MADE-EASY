@@ -11,7 +11,6 @@ variable "public_subnet_cidr_blocks" {
 variable "project_name" {
   description = "The name of the project for tagging purposes."
   type        = string
-  default     = "mlflow"
 }
 
 variable "environment" {

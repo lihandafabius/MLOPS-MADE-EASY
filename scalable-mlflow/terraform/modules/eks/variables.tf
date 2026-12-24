@@ -14,7 +14,6 @@ variable "environment" {
 variable "project_name" {
   description = "The name of the project for tagging purposes."
   type        = string
-  default     = "mlflow"
 }
 
 variable "ebs_csi_role_arn" {

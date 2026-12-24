@@ -15,7 +15,7 @@ variable "public_subnet_cidr_blocks" {
 
 variable "project_name" {
   type    = string
-  default = "mlflow"
+  default = "mlops"
 }
 
 variable "environment" {
