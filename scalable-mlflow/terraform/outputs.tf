@@ -22,3 +22,9 @@ output "cluster_endpoint" {
   description = "EKS cluster endpoint"
   value       = module.eks.cluster_endpoint
 }
+
+output "mlflow_role_arn" { value = aws_iam_role.mlflow.arn }
+output "artifact_bucket" { value = module.s3.bucket_name }
+
+output "db_host" { value = module.rds.address }
+output "db_secret_arn" { value = module.rds.secret_arn }
