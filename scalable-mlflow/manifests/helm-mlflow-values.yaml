@@ -1,0 +1,28 @@
+backendStore:
+  databaseMigration: true
+  databaseConnectionCheck: true
+  postgres:
+    enabled: true
+    port: 5432
+    database: mlflow
+  existingDatabaseSecret:
+    name: mlflow-db
+    usernameKey: username
+    passwordKey: password
+
+artifactRoot:
+  proxiedArtifactStorage: true   # clients upload through MLflow, so they need no AWS keys
+  s3:
+    enabled: true
+    bucket: ""                   # set at install
+
+serviceAccount:
+  create: true
+  name: mlflow
+
+extraEnvVars:
+  AWS_DEFAULT_REGION: eu-north-1
+
+resources:
+  requests: { cpu: 500m, memory: 1Gi }
+  limits: { memory: 2Gi }
