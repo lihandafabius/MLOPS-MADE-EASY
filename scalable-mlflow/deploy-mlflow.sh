@@ -13,6 +13,10 @@ export DB_URI_B64
 envsubst '${DB_URI_B64}' < ../manifests/db-secret.yaml | kubectl apply -f -
 unset SECRET DB_URI_B64
 
+helm upgrade --install mlflow oci://ghcr.io/mlflow/charts/mlflow \
+  -n mlflow \
+  -f ../manifests/helm-mlflow-values.yaml
+
 kubectl rollout restart deployment/mlflow-mlflow -n mlflow
 kubectl rollout status deployment/mlflow-mlflow -n mlflow --timeout=180s
 
