@@ -1,4 +1,7 @@
 fullnameOverride: mlflow
+# Keep replicaCount * workers well below RDS max_connections 
+# to avoid exhausting PostgreSQL connections.
+replicaCount: 2
 mlflow:
   backendStoreUriFrom:
     secretKeyRef:
