@@ -1,3 +1,4 @@
+fullnameOverride: mlflow
 mlflow:
   backendStoreUriFrom:
     secretKeyRef:
