@@ -25,6 +25,9 @@ module "eks" {
     mlflow = {
       selectors = [{ namespace = "mlflow" }]
     }
+    nginx-ingress = {
+      selectors = [{ namespace = "nginx-ingress" }]
+    }
   }
 
   tags = {
