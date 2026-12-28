@@ -17,7 +17,7 @@ helm upgrade --install mlflow oci://ghcr.io/mlflow/charts/mlflow \
   -n mlflow \
   -f ../manifests/helm-mlflow-values.yaml
 
-kubectl rollout restart deployment/mlflow-mlflow -n mlflow
-kubectl rollout status deployment/mlflow-mlflow -n mlflow --timeout=180s
+kubectl rollout restart deployment/mlflow -n mlflow
+kubectl rollout status deployment/mlflow -n mlflow --timeout=180s
 
 kubectl get pods -n mlflow -o wide
