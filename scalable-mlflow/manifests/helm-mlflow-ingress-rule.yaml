@@ -6,12 +6,13 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - http:
+    - host: a05c8f375bd9b460a8ec80b17c10866d-1196735789.eu-north-1.elb.amazonaws.com
+      http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: mlflow 
+                name: mlflow
                 port:
                   number: 5000
