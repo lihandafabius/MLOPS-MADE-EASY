@@ -96,3 +96,56 @@ resource "aws_iam_role_policy" "mlflow_s3" {
     ]
   })
 }
+# ---- AWS Load Balancer Controller ----
+
+provider "helm" {
+  kubernetes = {
+    host                   = module.eks.cluster_endpoint
+    cluster_ca_certificate = base64decode(module.eks.cluster_certificate_authority_data)
+    exec = {
+      api_version = "client.authentication.k8s.io/v1beta1"
+      command     = "aws"
+      args        = ["eks", "get-token", "--cluster-name", module.eks.cluster_name, "--region", "eu-north-1"]
+    }
+  }
+}
+
+# IAM role the controller uses to create load balancers
+module "lbc_irsa" {
+  source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
+  version = "~> 6.2"
+
+  name                                   = "${var.environment}-${var.project_name}-lbc"
+  attach_load_balancer_controller_policy = true
+
+  oidc_providers = {
+    main = {
+      provider_arn               = module.eks.oidc_provider_arn
+      namespace_service_accounts = ["kube-system:aws-load-balancer-controller"]
+    }
+  }
+}
+
+resource "helm_release" "lbc" {
+  name       = "aws-load-balancer-controller"
+  repository = "https://aws.github.io/eks-charts"
+  chart      = "aws-load-balancer-controller"
+  version    = "3.8.0"
+  namespace  = "kube-system"
+
+  values = [yamlencode({
+    clusterName  = module.eks.cluster_name
+    region       = "eu-north-1"      # must be set on Fargate
+    vpcId        = module.vpc.vpc_id # must be set on Fargate
+    replicaCount = 1
+    serviceAccount = {
+      create = true
+      name   = "aws-load-balancer-controller"
+      annotations = {
+        "eks.amazonaws.com/role-arn" = module.lbc_irsa.arn
+      }
+    }
+  })]
+
+  depends_on = [module.eks, module.lbc_irsa]
+}
