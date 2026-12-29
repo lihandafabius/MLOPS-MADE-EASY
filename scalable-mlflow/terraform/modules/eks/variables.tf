@@ -15,8 +15,3 @@ variable "project_name" {
   description = "The name of the project for tagging purposes."
   type        = string
 }
-
-variable "ebs_csi_role_arn" {
-  description = "The ARN of the IAM role for the EBS CSI driver."
-  type        = string
-}
