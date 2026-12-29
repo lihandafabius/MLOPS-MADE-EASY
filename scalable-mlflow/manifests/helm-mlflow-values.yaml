@@ -7,6 +7,8 @@ mlflow:
     secretKeyRef:
       name: mlflow-db
       key: uri
+  artifactsDestination: "s3://dev-mlops-artifacts-944126288979/mlflow"
+
 
 server:
   value_options:
@@ -16,6 +18,8 @@ server:
 serviceAccount:
   create: true
   name: mlflow
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::944126288979:role/dev-mlops-mlflow-s3
 
 env:
   - name: AWS_DEFAULT_REGION
@@ -24,3 +28,7 @@ env:
 resources:
   requests: { cpu: 500m, memory: 2Gi }
   limits: { memory: 4Gi }
+
+
+
+
