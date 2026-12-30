@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: k8s-nginxing-nginxing-f88370b62b-e81c1efe2801fe9e.elb.eu-north-1.amazonaws.com 
+    - host: ${MLFLOW_HOST} #filled from the script
       http:
         paths:
           - path: /
