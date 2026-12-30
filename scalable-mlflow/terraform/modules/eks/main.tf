@@ -16,6 +16,7 @@ module "eks" {
     coredns = {
       configuration_values = jsonencode({ computeType = "Fargate" })
     }
+    metrics-server = {}
   }
 
   fargate_profiles = {

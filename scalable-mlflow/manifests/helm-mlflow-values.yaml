@@ -1,7 +1,12 @@
 fullnameOverride: mlflow
 # Keep replicaCount * workers well below RDS max_connections 
 # to avoid exhausting PostgreSQL connections.
-replicaCount: 2
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: null   # scale on CPU only
 mlflow:
   backendStoreUriFrom:
     secretKeyRef:
