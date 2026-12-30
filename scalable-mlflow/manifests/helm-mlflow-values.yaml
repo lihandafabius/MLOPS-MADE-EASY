@@ -14,6 +14,7 @@ server:
   value_options:
     workers: 2
     allowed_hosts: "k8s-nginxing-nginxing-f88370b62b-e81c1efe2801fe9e.elb.eu-north-1.amazonaws.com,localhost:*,127.0.0.1:*,10.*"
+    cors_allowed_origins: "http://k8s-nginxing-nginxing-f88370b62b-e81c1efe2801fe9e.elb.eu-north-1.amazonaws.com,http://localhost:5000"
 
 serviceAccount:
   create: true
