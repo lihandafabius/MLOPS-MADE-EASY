@@ -57,7 +57,7 @@ kubectl rollout restart deployment/mlflow -n mlflow
 kubectl rollout status deployment/mlflow -n mlflow --timeout=10m
 
 # 5. Ingress rule
-envsubst '${MLFLOW_HOST}' < ../manifests/mlflow-ingress.yaml | kubectl apply -f -
+envsubst '${MLFLOW_HOST}' < ../manifests/helm-mlflow-ingress-rule.yaml | kubectl apply -f -
 
 kubectl get pods -n mlflow -o wide
 echo "MLflow: http://$MLFLOW_HOST"
