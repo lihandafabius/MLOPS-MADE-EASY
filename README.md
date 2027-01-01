@@ -1,8 +1,6 @@
 # MLOPS Made Easy: From Infrastructure to Fully Automated ML Deployments
 
-A hands-on, end-to-end guide to the machine learning lifecycle. Each module explains the concepts, then builds a working project you can run, break and extend.
-
-By the end you will have taken a model from a notebook experiment to a tracked, orchestrated, deployed and monitored production service, with the infrastructure and CI/CD around it defined as code.
+A hands-on collection of MLOps projects. Each one solves a real part of the machine learning lifecycle, from training a model to running the platform it depends on, and can be run, broken and extended.
 
 ## The lifecycle
 
@@ -13,61 +11,54 @@ By the end you will have taken a model from a notebook experiment to a tracked, 
                     feedback: retrain, rollback, improve
 ```
 
-## Modules
+## Projects
 
-| # | Module | What you build | Key tools |
-|---|--------|----------------|-----------|
-| 00 | [Introduction to MLOps](00-introduction/) | The mental model: what MLOps is, why it exists, how it fits with other fields | n/a |
-| 01 | [Experiment Tracking & Model Management](01-experiment-tracking/) | Tracked experiments, hyperparameter search, a model registry | MLflow |
-| 02 | [Orchestration & ML Pipelines](02-orchestration/) | A reproducible training pipeline run by more than one orchestrator | Prefect, Mage, Airflow, Dagster |
-| 03 | [Model Deployment](03-deployment/) | The same model served as batch, online and streaming | Flask, Docker, MLflow Registry, Kinesis, Lambda, Mage |
-| 04 | [Model Monitoring](04-monitoring/) | Metrics, drift and data quality checks feeding live dashboards | Evidently, PostgreSQL, Grafana, Docker Compose |
-| 05 | [Capstone: Infra to Automated Deployment](05-capstone/) | Everything above on cloud infrastructure with CI/CD and retraining | Terraform, Kubernetes, GitHub Actions |
+| # | Project | What it shows | Key tools |
+|---|---------|---------------|-----------|
+| 1 | [Experiment tracking](notebooks/) | A baseline model with tracked runs and a registered model, logged to a remote MLflow server | MLflow, scikit-learn, EC2, RDS, S3 |
+| 2 | [Scalable MLflow on AWS](scalable-mlflow/) | MLflow as a shared, autoscaling service, with the infrastructure defined as code | Terraform, EKS Fargate, Helm, RDS, S3, NGINX Ingress, HPA |
 
-## Running the projects
+More projects will be added for orchestration, model deployment and monitoring.
 
-Each module is self-contained and has its own `README.md`, `requirements.txt` and, where needed, a `docker-compose.yml`.
+## Running example
+
+The modelling work uses one problem: predicting the trip duration of NYC green taxi rides. It is small enough to run on a laptop, yet realistic enough to raise real MLOps questions such as changing data, retraining and drift.
+
+## Getting started
 
 Prerequisites:
+
 - Python 3.10+
-- Docker and Docker Compose
 - Git
-- An AWS account (only for the streaming and capstone parts)
+- An AWS account for the cloud projects (these create resources that cost money, so destroy them when you finish)
 
 ```bash
-git clone https://github.com/<your-username>/MLOPS-MADE-EASY.git
+git clone https://github.com/lihandafabius/MLOPS-MADE-EASY.git
 cd MLOPS-MADE-EASY
 python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Then follow the README inside the module you want.
+Then open the project you want. Infrastructure projects list their own extra tools.
 
 ## Repository layout
 
 ```
-mlops-handbook/
-├── 00-introduction/
-├── 01-experiment-tracking/
-├── 02-orchestration/
-├── 03-deployment/
-├── 04-monitoring/
-├── 05-capstone/
-├── data/              # small sample datasets, large ones are downloaded by scripts
-└── docs/              # diagrams and extra notes
+MLOPS-MADE-EASY/
+├── notebooks/          # project 1: experiment tracking
+├── scalable-mlflow/    # project 2: MLflow on EKS Fargate
+├── images/             # screenshots and diagrams
+└── requirements.txt    # Python packages for the notebooks
 ```
-
-## Running example
-
-The modules share one running problem, predicting taxi trip duration. It is small enough to run on a laptop, yet realistic enough to expose real MLOps problems: changing data, retraining, serving latency and drift.
 
 ## Acknowledgements
 
-The module outline is inspired by the open-source [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) from DataTalks.Club. All explanations and code here are written independently. Go and take the course too.
+Inspired by the open-source [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) from DataTalks.Club. Go and take the course too.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep each module runnable end to end.
+Issues and pull requests are welcome. Please keep each project runnable end to end.
 
 ## License
 
-MIT
+[MIT](LICENSE)
